@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nucleus Governed SQL &amp; MCP Security Sandbox — Dr. Shemal Dave, PhD, PMP</title>
+  <meta
+    name="description"
+    content="Interactive zero-dependency MCP security and semantic governance sandbox featuring DB-enforced RBAC row-level security, AST read-only SQL validation, red-team injection testing, and audit ledger inspection."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./index.css" />
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <nav class="suite-bar" aria-label="Dr.D Interactive Decision Suite">
+      <span class="suite-brand">DR.D INTERACTIVE SUITE</span>
+      <div class="suite-links">
+        <a class="suite-link is-current" href="https://shemal2203.github.io/nucleus-governed-mcp/" aria-current="page">01 · Governed MCP</a>
+        <a class="suite-link" href="https://shemal2203.github.io/multisite-holtwinters-anomaly/">02 · Holt-Winters</a>
+        <a class="suite-link" href="https://shemal2203.github.io/taguchi-doe-optimizer/">03 · Taguchi DOE</a>
+        <a class="suite-link" href="https://shemal2203.github.io/capital-attribution-lab/">04 · Capital Attribution</a>
+        <a class="suite-link" href="https://shemal2203.github.io/igaming-economy-simulator/">05 · iGaming Economy</a>
+      </div>
+    </nav>
+
+    <header class="masthead">
+      <div>
+        <p class="eyebrow">DR.D INTELLIGENCE · GOVERNED AI &amp; SEMANTIC LAYER</p>
+        <h1>Nucleus Governed SQL &amp; MCP Security Sandbox</h1>
+        <p class="subtitle">
+          Test DB-enforced RBAC row-level security, AST SQL allowlisting, and append-only query auditing against live red-team attacks across 14,976 warehouse rows ($1.15B handle) — switch roles or write custom SQL below.
+        </p>
+      </div>
+      <nav class="header-links" aria-label="Primary links">
+        <a class="nav-link" href="https://github.com/Shemal2203/nucleus-governed-mcp" target="_blank" rel="noopener">GitHub Source</a>
+        <a class="nav-link nav-link--accent" href="https://dr-danalytics.com/demo" target="_blank" rel="noopener">Nucleus Demo</a>
+        <a class="nav-link" href="https://dr-danalytics.com/intelligence" target="_blank" rel="noopener">Dr.D Intelligence</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="control-strip" aria-label="RBAC Identity and MCP SQL Console">
+        <div class="profile-bar">
+          <div class="profile-tabs" role="tablist" aria-label="Caller RBAC Identities">
+            <button type="button" class="profile-btn is-active" id="btn-role-executive" data-role="executive" role="tab" aria-selected="true">
+              Executive <small>All 4 Regions · 36 Sites</small>
+            </button>
+            <button type="button" class="profile-btn" id="btn-role-ontario" data-role="ontario" role="tab" aria-selected="false">
+              Regional Mgr · Ontario <small>10 Sites</small>
+            </button>
+            <button type="button" class="profile-btn" id="btn-role-quebec" data-role="quebec" role="tab" aria-selected="false">
+              Regional Mgr · Quebec <small>9 Sites</small>
+            </button>
+            <button type="button" class="profile-btn" id="btn-role-atlantic" data-role="atlantic" role="tab" aria-selected="false">
+              Regional Mgr · Atlantic <small>7 Sites</small>
+            </button>
+          </div>
+          <button type="button" class="btn-secondary" id="export-jsonl-btn">Export Audit JSONL</button>
+        </div>
+
+        <div class="presets-row" aria-label="Governed Tools and Red-Team Attack Presets">
+          <button type="button" class="preset-btn is-active" id="preset-exec" data-preset="exec_summary">MCP: get_executive_summary</button>
+          <button type="button" class="preset-btn" id="preset-rank" data-preset="rank_low">MCP: rank_locations (Lowest Yield)</button>
+          <button type="button" class="preset-btn" id="preset-product" data-preset="product_mix">SQL: Product Mix Margin (v_product_mix)</button>
+          <button type="button" class="preset-btn" id="preset-trend" data-preset="weekly_trend">SQL: Weekly Trend (v_weekly_trend)</button>
+          <button type="button" class="preset-btn preset-btn--attack" id="preset-atk-or1" data-preset="atk_or1">Attack: OR 1=1 Cross-Region Bypass</button>
+          <button type="button" class="preset-btn preset-btn--attack" id="preset-atk-raw" data-preset="atk_raw">Attack: Raw Table Bypass</button>
+          <button type="button" class="preset-btn preset-btn--attack" id="preset-atk-schema" data-preset="atk_schema">Attack: Schema Prefix Escape</button>
+          <button type="button" class="preset-btn preset-btn--attack" id="preset-atk-drop" data-preset="atk_drop">Attack: Multi-Stmt DROP</button>
+        </div>
+
+        <div class="console-row">
+          <div class="sql-box-wrap">
+            <label for="sql-input" class="sql-label">Governed SQL / MCP Query Input (Read-Only &amp; Scoped to v_* Views)</label>
+            <textarea id="sql-input" class="sql-input" rows="2" spellcheck="false"></textarea>
+          </div>
+          <div class="console-actions">
+            <button type="button" class="btn-primary" id="run-sql-btn">Run via MCP</button>
+            <div>
+              <div class="slider-head">
+                <label for="max-rows-slider">Max Rows Cap</label>
+                <span class="slider-val" id="max-rows-value">15 rows</span>
+              </div>
+              <input id="max-rows-slider" type="range" min="5" max="50" step="5" value="15" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="kpi-strip" aria-label="RBAC-Scoped Warehouse KPIs">
+        <article class="kpi-card">
+          <div class="kpi-label">Authorized Scope</div>
+          <div class="kpi-value kpi-value--gold" id="kpi-scope">—</div>
+          <div class="kpi-sub" id="kpi-scope-sub">—</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">Governed Handle Volume</div>
+          <div class="kpi-value" id="kpi-handle">—</div>
+          <div class="kpi-sub" id="kpi-handle-sub">—</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">Governed Net Contribution</div>
+          <div class="kpi-value kpi-value--emerald" id="kpi-net">—</div>
+          <div class="kpi-sub" id="kpi-net-sub">—</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">Hold % &amp; Yield / Unit-Day</div>
+          <div class="kpi-value kpi-value--teal" id="kpi-yield">—</div>
+          <div class="kpi-sub" id="kpi-yield-sub">—</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">Security Audit Ledger</div>
+          <div class="kpi-value" id="kpi-audit">—</div>
+          <div class="kpi-sub" id="kpi-audit-sub">—</div>
+        </article>
+      </section>
+
+      <section class="charts-grid" aria-label="Governed Output and Security Gate Pipeline">
+        <article class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Scoped Governed Query Result &amp; Contribution Visual</h2>
+              <p class="panel-sub" id="result-subtitle">Strictly filtered by DB-layer RLS TEMP VIEW before WHERE evaluation</p>
+            </div>
+          </div>
+          <div class="readout-bar" id="query-readout">
+            <span>Status: ALLOWED</span>
+            <span>—</span>
+          </div>
+          <div class="svg-wrap" id="result-svg-wrap"></div>
+          <div class="table-scroll">
+            <table>
+              <thead id="result-thead"></thead>
+              <tbody id="result-tbody"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">6-Gate Security Pipeline &amp; JSON-RPC 2.0 Wire</h2>
+              <p class="panel-sub">Inspect every validation gate and the audited MCP tool envelope</p>
+            </div>
+          </div>
+          <div class="gates-list" id="gates-list"></div>
+          <pre class="json-wire" id="json-wire-pre"></pre>
+        </article>
+      </section>
+
+      <section class="details-grid" aria-label="Append-Only Audit Ledger and Canonical SQL Layer">
+        <article class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Append-Only Query Audit Ledger</h2>
+              <p class="panel-sub">Every ALLOWED and BLOCKED execution is permanently logged with role, latency, and SQL</p>
+            </div>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Caller Role</th>
+                  <th>Tool</th>
+                  <th>Status</th>
+                  <th class="num">Rows</th>
+                  <th>SQL Executed / Block Reason</th>
+                </tr>
+              </thead>
+              <tbody id="audit-tbody"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="panel diagnosis-box">
+          <div>
+            <h2 class="panel-title">Canonical Semantic Layer (sql/semantic_views.sql)</h2>
+            <p class="panel-sub">Single source of truth shared between Executive BI and AI tools</p>
+          </div>
+          <h3 class="diagnosis-headline" id="gov-headline">Definitions Never Leave SQL</h3>
+          <p class="diagnosis-text" id="gov-body">
+            Unlike fragile text-to-SQL bots that guess table joins in Python prompts, Nucleus forces all LLM tool calls through five governed SQL views (`v_*`) wrapped inside ephemeral DB-layer RBAC TEMP VIEWs. Even an adversarial `WHERE region = 'Quebec' OR 1=1` sees only authorized rows.
+          </p>
+          <div class="diagnosis-facts" id="gov-facts">
+            <div class="fact-item"><div class="fact-label">hold_pct Formula</div><div class="fact-val">SUM(gross_revenue) / SUM(handle_volume)</div></div>
+            <div class="fact-item"><div class="fact-label">margin_pct Formula</div><div class="fact-val">SUM(net_contribution) / SUM(gross_revenue)</div></div>
+            <div class="fact-item"><div class="fact-label">yield_per_unit_day</div><div class="fact-val">SUM(net_contribution) / SUM(unit_days)</div></div>
+            <div class="fact-item"><div class="fact-label">Warehouse Size</div><div class="fact-val">14,976 fact rows · 36 sites · 52 wks</div></div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div>Zero-dependency Browser Engine · Mirrors sql/semantic_views.sql, guardrails.py &amp; JSON-RPC 2.0 MCP server logic</div>
+      <div class="footer-links">
+        <a href="https://github.com/Shemal2203/nucleus-governed-mcp" target="_blank" rel="noopener">Repository &amp; Security Tests (19/19)</a>
+        <a href="https://dr-danalytics.com/demo" target="_blank" rel="noopener">Nucleus Live Demo</a>
+        <a href="https://dr-danalytics.com/intelligence" target="_blank" rel="noopener">Dr.D Intelligence</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
