@@ -130,16 +130,12 @@ def generate_summary_svg(output_path: Path) -> dict:
         '  <text x="480" y="201" fill="#8FA6C6" font-family="-apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif" font-size="11">Every call is validated, row-capped, timed, and logged</text>',
     ])
 
-    # Pick up to 5 representative audit entries (allowed + blocked)
-    selected = []
-    for entry in audit_entries:
-        if entry.status == "BLOCKED" or entry.tool_name in ("get_executive_summary", "query_governed_view"):
-            selected.append(entry)
-    # Show first allowed, then blocked, then RLS probe
+    # Show distinct representative allowed, blocked, and RLS OR 1=1 probe calls
+    blocked_entries = [e for e in audit_entries if e.status == "BLOCKED"]
     display_entries = [
         audit_entries[0],
-        audit_entries[2],
-        *[e for e in audit_entries if e.status == "BLOCKED"][:3],
+        audit_entries[1],
+        *blocked_entries[:2],
         audit_entries[-1],
     ][:5]
 
@@ -148,7 +144,7 @@ def generate_summary_svg(output_path: Path) -> dict:
         is_ok = entry.status == "ALLOWED"
         pill_bg = "#12352C" if is_ok else "#3B1B24"
         pill_fg = "#38D39F" if is_ok else "#F25F5C"
-        sql_short = entry.sql_executed[:40] + ("..." if len(entry.sql_executed) > 40 else "")
+        sql_short = entry.sql_executed[:30] + ("..." if len(entry.sql_executed) > 30 else "")
         meta = f"{entry.row_count} rows · {entry.latency_ms:.1f}ms" if is_ok else "Blocked pre-exec"
         lines.extend([
             f'  <rect x="480" y="{y}" width="400" height="24" rx="4" fill="#0B1628"/>',
