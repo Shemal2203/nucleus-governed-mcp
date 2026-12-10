@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nucleus-governed-mcp"
+version = "1.0.0"
+description = "Governed SQL metric layer with read-only, RBAC-scoped, audited MCP server for natural-language enterprise analytics."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Shemal Dave, PhD, PMP", email = "shemal@dr-danalytics.com" }]
+dependencies = []
+
+[project.scripts]
+nucleus-mcp = "nucleus_mcp.mcp_server:main"
+nucleus-analyst = "nucleus_mcp.analyst:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
