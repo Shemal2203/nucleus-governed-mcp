@@ -1,16 +1,21 @@
 # Nucleus Governed Semantic Layer & MCP Server
 
 [![CI](https://github.com/Shemal2203/nucleus-governed-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/Shemal2203/nucleus-governed-mcp/actions/workflows/ci.yml)
+[![Live Web Lab](https://img.shields.io/badge/Live%20Web%20Lab-shemal2203.github.io-38D39F?style=flat-square)](https://shemal2203.github.io/nucleus-governed-mcp/)
 ![Python 3.12](https://img.shields.io/badge/Python-3.12%20Stdlib-306998?style=flat-square&logo=python&logoColor=white)
 ![MCP JSON-RPC 2.0](https://img.shields.io/badge/MCP-JSON--RPC%202.0-176A73?style=flat-square)
 ![License MIT](https://img.shields.io/badge/License-MIT-E5B45B?style=flat-square)
+
+> **Live Interactive Browser Lab:** [**Launch Nucleus Governed SQL & MCP Security Sandbox →**](https://shemal2203.github.io/nucleus-governed-mcp/) *(test RBAC RLS & red-team injection guardrails live on GitHub Pages)*
 
 > **Architectural Rule:** *No metric is ever computed in application code. Every formula lives once in governed SQL views — BI screens and AI assistants read the exact same definitions.*
 
 Reference architecture for [Nucleus](https://dr-danalytics.com/platform) ([live demo](https://dr-danalytics.com/demo)), wiring an LLM assistant (such as Claude over MCP stdio) into an analytical warehouse with **SQL-layer semantic governance**, **database-enforced RBAC row-level security**, **read-only execution guardrails**, and an **append-only query audit ledger**.
 
 <p align="center">
-  <img src="./assets/governed_architecture_summary.svg" alt="Nucleus Governed Semantic Layer and Audited MCP Summary" width="100%" />
+  <a href="https://shemal2203.github.io/nucleus-governed-mcp/">
+    <img src="./assets/governed_architecture_summary.svg" alt="Nucleus Governed Semantic Layer and Audited MCP Summary" width="100%" />
+  </a>
 </p>
 
 ## System Architecture
